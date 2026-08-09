@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ubuntu:26.04
 
 ENV TZ=Asia/Tokyo
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
@@ -14,4 +14,4 @@ RUN wget http://mirrors.ctan.org/macros/latex/contrib/multirow/multirow.dtx && w
     latex multirow.ins && cp multirow.sty /usr/share/texlive/texmf-dist/tex/latex/ & \
     latex booktabs.ins && cp booktabs.sty /usr/share/texlive/texmf-dist/tex/latex/ & \
     mktexlsr  
-RUN pip install -U Sphinx
+RUN wget https://astral.sh/uv/install.sh && bash install.sh
